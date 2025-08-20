@@ -9,20 +9,20 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class ProductTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase, WithFaker;
     /**
      @test
      */
     public function visitor_can_able_to_view_a_published_product()
     {
         //arrange
-        // $product = Product::create([
-        //     'published_at' => now(), // Published product
-        //     'title' => 'Example Product Title',
-        //     'description' => 'This is a sample product description.',
-        //     'price' => 1350,
-        //     'quantity' => 10,
-        // ]);
+        $product = Product::factory()->create([
+            'published_at' => now(), // Published product
+            'title' => 'Example Product Title',
+            'description' => 'This is a sample product description.',
+            'price' => 1350,
+            'quantity' => 10,
+        ]);
 
         //act
         $response = $this->get(route('products.show', $product->id));
@@ -42,12 +42,12 @@ class ProductTest extends TestCase
     public function it_throws_an_exception_when_product_not_found()
     {
         //arrange
-        Product::create([
-            'title' => 'Example Product Title',
-            'description' => 'This is a sample product description.',
-            'price' => 1350,
-            'quantity' => 10,
-        ]);
+        // Product::create([
+        //     'title' => 'Example Product Title',
+        //     'description' => 'This is a sample product description.',
+        //     'price' => 1350,
+        //     'quantity' => 10,
+        // ]);
 
         //act
         $response = $this->get(route('products.show', 9999)); // Non-existent product ID
@@ -62,12 +62,8 @@ class ProductTest extends TestCase
     public function visitor_cannot_view_a_unpublished_product()
     {
         //arrange
-        $product = Product::create([
+        $product = Product::factory()->create([
             'published_at' => null, // Unpublished product
-            'title' => 'Example Product Title',
-            'description' => 'This is a sample product description.',
-            'price' => 1350,
-            'quantity' => 10,
         ]);
 
         //act
