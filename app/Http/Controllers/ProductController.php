@@ -9,7 +9,7 @@ class ProductController extends Controller
 {
     public function show($id)
     {
-        $product = Product::whereNotNull('published_at')->findOrFail($id);
+        $product = Product::published()->findOrFail($id);
         return view('products.show', compact('product'));
     }
 }

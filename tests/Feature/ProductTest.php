@@ -16,8 +16,7 @@ class ProductTest extends TestCase
     public function visitor_can_able_to_view_a_published_product()
     {
         //arrange
-        $product = Product::factory()->create([
-            'published_at' => now(), // Published product
+        $product = Product::factory()->published()->create([
             'title' => 'Example Product Title',
             'description' => 'This is a sample product description.',
             'price' => 1350,
@@ -62,9 +61,7 @@ class ProductTest extends TestCase
     public function visitor_cannot_view_a_unpublished_product()
     {
         //arrange
-        $product = Product::factory()->create([
-            'published_at' => null, // Unpublished product
-        ]);
+        $product = Product::factory()->unpublished()->create();
 
         //act
         $response = $this->get(route('products.show',$product->id));
